@@ -1,21 +1,32 @@
 # UNICEF Australia Donation Likelihood Prediction
 
+![Python](https://img.shields.io/badge/Python-3.x-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange) ![XGBoost](https://img.shields.io/badge/XGBoost-ROC--AUC%200.982-green) ![SHAP](https://img.shields.io/badge/SHAP-Explainability-purple) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 **Author:** Sushant
+
+Predictive machine learning on **818,000+ website sessions** to identify donation drivers for UNICEF Australia. Code is included in this repository.
+
+## Contents
+
+- [Summary](#summary)
+- [Results](#results)
+- [Key Findings](#key-findings)
+- [Tools and Methods](#tools-and-methods)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [License](#license)
 
 ## Summary
 
-Predictive machine learning on 818,000+ website sessions to identify donation drivers for UNICEF Australia.
-
-## Models
-
-- Logistic Regression
-- Random Forest
-- XGBoost
+This project models donation likelihood from website session behaviour to support data-informed fundraising decisions, including which engagement signals matter most and where intervention may have the greatest value.
 
 ## Results
 
-- **XGBoost ROC-AUC:** 0.982
-- **XGBoost F1:** 0.745
+| Model | ROC-AUC | F1 |
+| --- | ---: | ---: |
+| Logistic Regression | — | — |
+| Random Forest | — | — |
+| **XGBoost (best)** | **0.982** | **0.745** |
 
 ## Key Findings
 
@@ -25,18 +36,34 @@ Predictive machine learning on 818,000+ website sessions to identify donation dr
 
 ## Tools and Methods
 
-- Python
-- scikit-learn
-- XGBoost
-- SHAP
-- Exploratory data analysis (EDA)
-- Feature engineering
-- Cross-validation
+- Python, pandas, NumPy, scikit-learn, XGBoost, SHAP, matplotlib, seaborn
+- Exploratory data analysis (EDA), feature engineering, leakage removal
+- Train / validation / test split, cross-validation, class-imbalance handling
+- Model tuning and threshold optimisation
 
-## Repository Contents
+See [methodology.md](methodology.md) and [project_summary.md](project_summary.md) for details.
 
-- [Sushant_Research_Project.pdf](Sushant_Research_Project.pdf) — full research project report
-- [methodology.md](methodology.md) — methodology
-- [project_summary.md](project_summary.md) — project summary
+## Repository Structure
 
-> Note: Source code is not included in this repository.
+```text
+sushant-research-project/
+├── README.md
+├── Sushant_Research_Project.pdf
+├── Sushant_Research_Code.ipynb
+├── methodology.md
+├── project_summary.md
+├── requirements.txt
+├── CONTRIBUTING.md
+├── LICENSE
+└── .gitignore
+```
+
+## Getting Started
+
+1. Install dependencies: `pip install -r requirements.txt`
+2. Open `Sushant_Research_Code.ipynb` in Jupyter and run the cells in order.
+3. Read the full report: [Sushant_Research_Project.pdf](Sushant_Research_Project.pdf)
+
+## License
+
+This project is licensed under the MIT License — see [LICENSE](LICENSE).
