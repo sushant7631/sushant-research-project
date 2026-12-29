@@ -2,66 +2,56 @@
 
 **Author:** Sushant
 
-> Note: Source code is not included in this repository. This document describes the methodology used in the research project; see [Sushant_Research_Project.pdf](Sushant_Research_Project.pdf) for the full report.
+> Code is included in [Sushant_Research_Code.ipynb](Sushant_Research_Code.ipynb). See [Sushant_Research_Project.pdf](Sushant_Research_Project.pdf) for the full report.
 
 ## Data Processing
 
-- Website session data covering 818,000+ sessions was prepared for modelling donation likelihood.
-- Data cleaning and preparation were applied before analysis, including handling missing and inconsistent values and standardising session-level fields.
+Website session data covering 818,000+ sessions was cleaned and prepared for modelling donation likelihood, including handling missing and inconsistent values.
 
 ## Exploratory Data Analysis (EDA)
 
-- Exploratory analysis examined session behaviour, engagement patterns, device and appeal characteristics, and their relationship with donation outcomes.
-- EDA informed feature selection and identified donation page engagement as a key signal.
+EDA examined session behaviour, engagement, device and appeal characteristics, and their relationship with donation outcomes.
 
 ## Feature Engineering
 
-- Session-level features were engineered from engagement and browsing behaviour to represent donation intent.
-- Categorical and numeric variables were prepared for use across Logistic Regression, Random Forest, and XGBoost models.
+Session-level features were engineered from engagement and browsing behaviour to represent donation intent.
 
 ## Leakage Removal
 
-- Features that would not be available at prediction time, or that directly encode the donation outcome, were removed to prevent data leakage.
-- This ensures performance estimates reflect realistic, out-of-sample prediction.
+Features unavailable at prediction time or directly encoding the outcome were removed to prevent data leakage.
 
 ## Train / Validation / Test Split
 
-- Data was divided into training, validation, and test sets.
-- Model development and tuning used training and validation data, with final evaluation on held-out test data, supported by cross-validation.
+Data was divided into training, validation, and test sets, supported by cross-validation; final evaluation used held-out test data.
 
 ## Class Imbalance
 
-- Donation outcomes are imbalanced relative to non-donation sessions, so evaluation emphasised metrics suited to imbalance, including ROC-AUC and F1, rather than accuracy alone.
+Evaluation emphasised ROC-AUC and F1 rather than accuracy alone for imbalanced donation outcomes.
 
 ## Models and Tuning
 
-- **Logistic Regression** — interpretable baseline model.
-- **Random Forest** — ensemble model capturing non-linear relationships.
-- **XGBoost** — gradient-boosted model; best performer with ROC-AUC 0.982 and F1 0.745.
-- Hyperparameters were tuned and models compared using cross-validation.
+- Logistic Regression — interpretable baseline
+- Random Forest — non-linear ensemble
+- XGBoost — best performer, ROC-AUC 0.982, F1 0.745
+
+Hyperparameters were tuned and models compared using cross-validation.
 
 ## SHAP Interpretation
 
-- SHAP (SHapley Additive exPlanations) was used to interpret feature contributions and identify the strongest donation drivers.
-- Donation page engagement was the strongest predictor; desktop sessions and urgency appeals were associated with higher donation likelihood.
+SHAP identified donation page engagement as the strongest predictor; desktop and urgency appeals were associated with higher likelihood.
 
 ## Threshold Optimisation
 
-- The classification threshold was optimised to balance precision and recall for identifying likely donors, rather than relying solely on a default 0.5 threshold.
+The classification threshold was optimised to balance precision and recall.
 
 ## Limitations
 
-- Predictions are based on observed website session behaviour and may not capture offline motivations or external factors.
-- Findings are correlational and do not by themselves establish causation.
-- Model performance may change as user behaviour, campaigns, and website design evolve, so periodic retraining and monitoring are required.
+Predictions reflect observed website behaviour, are correlational not causal, and may drift as behaviour and campaigns change.
 
 ## Recommendations
 
-- Prioritise donation page engagement in the user journey.
-- Tailor experiences for desktop users and urgency appeals, which showed higher donation likelihood.
-- Use predicted donation likelihood to target interventions, supporting an estimated annual revenue opportunity of approximately A$2.17 million.
-- Validate interventions with controlled experiments before scaling.
+Prioritise donation page engagement, tailor desktop and urgency experiences, target interventions using predicted likelihood (~A$2.17m annual opportunity), and validate with controlled experiments.
 
 ## Tools
 
-Python, scikit-learn, XGBoost, SHAP, EDA, feature engineering, and cross-validation.
+Python, pandas, NumPy, scikit-learn, XGBoost, SHAP, matplotlib, seaborn.
